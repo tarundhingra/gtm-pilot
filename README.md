@@ -103,26 +103,3 @@ gtm-pilot/
    ```
 
 ---
-
-## Deploying to Streamlit Community Cloud
-
-1. Push the `gtm-pilot/` folder to a GitHub repository (ensure `.env` and `*.db` are ignored via `.gitignore`).
-2. Go to [share.streamlit.io](https://share.streamlit.io/) and click **New app**.
-3. Select your repository, branch, and set **Main file path** to `app.py`.
-4. Open **Advanced settings → Secrets** and paste:
-   ```toml
-   GEMINI_API_KEY = "your_gemini_api_key_here"
-   GEMINI_MODEL = "gemini-3.5-flash-lite"
-   ```
-5. Click **Deploy**. SQLite initializes automatically on startup. *(Note: On Streamlit Community Cloud's ephemeral container filesystem, SQLite persists during the active container session; for permanent multi-session cloud persistence, connect an external Postgres/Supabase database later.)*
-
----
-
-## 3-Minute Interview Demo Script (for Faym AI GTM Intern)
-
-1. **Problem Framing (20s):** *"Faym helps brands turn creators into a scalable sales channel. To acquire international fashion, beauty, and lifestyle brands, a Growth team needs to research accounts, qualify fit, and write relevant outreach without sounding like generic AI. I built GTM Pilot to automate that end-to-end workflow."*
-2. **Import & Deduplication (30s):** Open **Import Prospects** → **Demo Sample Dataset** → click **Load Sample Prospects into Database**. Point out the 16 clearly labeled fictional brands and automatic duplicate detection.
-3. **AI Research with Fact/Hypothesis Separation (45s):** Open **Lead Research**, select *Velour Botanics (Demo)*, and click **Research Company**. Highlight how website extraction feeds Gemini structured JSON, separating **Verified Facts** from **AI Hypotheses** and **Missing Information**.
-4. **Transparent Weighted Scoring (35s):** Open **Lead Scoring**, show the 5 weighted criteria (Industry Fit 25%, Creator-Commerce Potential 25%, etc.), score the lead, and demonstrate adjusting a weight and clicking **Recalculate Existing Scores** (instant math in Python without wasting API calls).
-5. **Human-in-the-Loop Outreach (35s):** Open **Outreach Generator**, generate the Cold Email, LinkedIn Connection Request, InMail, and 3-step Follow-up Sequence. Point out the **Personalization Fact Check** box and explain that drafts are never sent automatically—clicking **Approve & Mark Outreach as Sent** logs the human-approved send.
-6. **CRM & Factual Analytics (25s):** Open **CRM Pipeline** to show the audit trail, then **Analytics** to show the funnel and conversion rates—emphasizing that drafts are never inflated into sent counts or fake replies.
